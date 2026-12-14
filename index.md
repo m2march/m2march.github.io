@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Martin Miguel’s Research Hub
+title: Martin Miguel’s Research Profile 
 ---
 
 Hi! I am Martin Miguel, a researcher working on *basic mechanisms of communication*, from the lens of *music psychology*.
