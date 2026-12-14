@@ -1,0 +1,63 @@
+<div class="apath" markdown="0">
+<svg class="apath-line" aria-hidden="true"><path class="solid" d=""/><path class="dashed" d=""/></svg>
+{% for s in include.stages %}
+{% assign side = forloop.index0 | modulo: 2 %}
+<section class="apath-stage {% if side == 0 %}left{% else %}right{% endif %}{% if s.future %} future{% endif %}">
+<span class="apath-dot" aria-hidden="true"></span>
+<h3 class="apath-stage-title"><span class="apath-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ s.stage }}</h3>
+<ul class="apath-items">
+{% for it in s.items %}
+<li class="apath-item{% unless it.body %} plain{% endunless %}"{% if it.body %} tabindex="0"{% endif %}>
+<span class="apath-q">{{ it.text }}</span>
+{% if it.body %}<div class="apath-bubble" role="tooltip"><div class="apath-bubble-inner">{% if it.title %}<p class="apath-bubble-title">{{ it.title }}</p>{% endif %}{{ it.body | markdownify }}</div></div>{% endif %}
+</li>
+{% endfor %}
+</ul>
+</section>
+{% endfor %}
+</div>
+<script>
+/* Draw a path that winds down through the stage dots: down the side of each
+   stage, across the gap below it, then down to the next stage's dot. */
+(function () {
+  var root = document.querySelector('.apath');
+  if (!root) return;
+  var solid = root.querySelector('.apath-line .solid');
+  var dashed = root.querySelector('.apath-line .dashed');
+  function draw() {
+    var box = root.getBoundingClientRect();
+    var stages = root.querySelectorAll('.apath-stage');
+    var pts = [];
+    stages.forEach(function (st) {
+      var d = st.querySelector('.apath-dot').getBoundingClientRect();
+      var sb = st.getBoundingClientRect();
+      pts.push({ x: d.left + d.width / 2 - box.left, y: d.top + d.height / 2 - box.top,
+                 bottom: sb.bottom - box.top, top: sb.top - box.top,
+                 future: st.classList.contains('future') });
+    });
+    if (!pts.length) return;
+    var r = 28, d = 'M ' + pts[0].x + ' ' + pts[0].y, dd = '';
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i];
+      var gy = (a.bottom + b.top) / 2;
+      var dir = b.x > a.x ? 1 : -1;
+      var rr = Math.min(r, Math.abs(b.x - a.x) / 2, (gy - a.y) , (b.y - gy));
+      var seg = ' L ' + a.x + ' ' + (gy - rr);
+      // The way into a "future" step is dashed, from the turn below the previous step.
+      if (b.future && !dd) { d += seg; dd = 'M ' + a.x + ' ' + (gy - rr); seg = ''; }
+      seg += ' Q ' + a.x + ' ' + gy + ' ' + (a.x + dir * rr) + ' ' + gy;
+      seg += ' L ' + (b.x - dir * rr) + ' ' + gy;
+      seg += ' Q ' + b.x + ' ' + gy + ' ' + b.x + ' ' + (gy + rr);
+      seg += ' L ' + b.x + ' ' + b.y;
+      if (dd) dd += seg; else d += seg;
+    }
+    var last = pts[pts.length - 1];
+    if (!last.future) d += ' L ' + last.x + ' ' + (last.bottom - 8);
+    solid.setAttribute('d', d);
+    dashed.setAttribute('d', dd);
+  }
+  draw();
+  window.addEventListener('resize', draw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>

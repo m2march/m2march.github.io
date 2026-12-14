@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% seo %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+    {% include google_analytics.html %}
+  </head>
+  <body>
+    {% assign p = site.profile %}
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="{{ '/' | relative_url }}">
+          <span class="brand-name">{{ p.name }}</span>
+          <span class="brand-role">{{ p.role }}</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          {% for item in site.nav %}
+          <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
+          {% endfor %}
+          <a href="{{ p.cv | relative_url }}" class="nav-cv">CV</a>
+          <details class="links-menu">
+            <summary aria-label="Other profiles" title="Other profiles">
+              <i class="fa-solid fa-globe" aria-hidden="true"></i>
+            </summary>
+            <ul>
+              {% for link in p.links %}
+              <li><a href="{{ link.url }}"><i class="{{ link.icon }}" aria-hidden="true"></i>{{ link.label }}</a></li>
+              {% endfor %}
+            </ul>
+          </details>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container content">
+      {{ content }}
+    </main>
+
+    <footer class="container">
+      <div class="footer-inner">
+        {% if p.emails %}<span>Email: {{ p.emails | join: " · " }}</span>{% endif %}
+        <span>Last updated {{ site.time | date: "%B %Y" }}</span>
+      </div>
+    </footer>
+
+    <script>
+      // Close the links drop-down when clicking elsewhere or pressing Escape.
+      (function () {
+        var menu = document.querySelector('.links-menu');
+        if (!menu) return;
+        document.addEventListener('click', function (e) {
+          if (menu.open && !menu.contains(e.target)) menu.open = false;
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') menu.open = false;
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -3,3 +3,39 @@ title: Martin Miguel’s Research Hub
 description: Relevant links to access publications, posters, code and other resources.
 show_downloads: false
 google_analytics: G-WL8H83GL6T
+
+# Top bar (used by _layouts/default.html)
+profile:
+  name: Martin Miguel
+  role: Postdoctoral Researcher
+  cv: /MMiguel%20-%20CV.pdf
+  emails:
+    - mmiguel at dc uba ar
+    - martin dot miguel at mcgill ca
+  # Shown in the globe drop-down. Icons: https://jpswalsh.github.io/academicons/
+  # (ai ai-...) and https://fontawesome.com/search?ic=brands (fa-brands fa-...)
+  links:
+    - label: Google Scholar
+      icon: ai ai-google-scholar
+      url: https://scholar.google.com/citations?user=nKVQ_gkAAAAJ&hl=en
+    - label: ORCID
+      icon: ai ai-orcid
+      url: https://orcid.org/0000-0001-7091-237X
+    - label: OSF
+      icon: ai ai-osf
+      url: https://osf.io/s9aym/
+    - label: Open code
+      icon: fa-brands fa-github
+      url: https://github.com/m2march/science-public
+    - label: Twitter
+      icon: fa-brands fa-x-twitter
+      url: https://twitter.com/M2March
+
+# Sections in the top bar, in order
+nav:
+  - title: Publications
+    url: /publications/
+  - title: Education
+    url: /education/
+  - title: Teaching
+    url: /teaching/

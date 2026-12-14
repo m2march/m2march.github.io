@@ -1,0 +1,52 @@
+# "My academic path" on the home page, drawn as a winding path from top to bottom.
+# Each stage has one or more items. An item shows `text`; hovering it opens a
+# bubble with an optional `title` and a `body` written in Markdown (items without
+# a body have no bubble). `future: true` draws the step with a dashed path.
+
+- stage: Computer science
+  items:
+    - text: BS + MS in Computer Science from the University of Buenos Aires
+      title: Industry experience
+      body: |
+        * **Technical Consultant**, MateMarote Project (Online Educational Games), June 2017 – August 2022
+        * **Data Scientist**, Avenida.com, January 2016 – March 2016
+        * **Software Engineer**, MateMarote Project (Online Educational Games), April 2015 – December 2015
+        * **Software Engineer Intern**, Google.com, January 2014 – April 2014
+        * **Java Programmer**, Despegar.com, August 2012 – November 2013
+        * **Java Programmer (J2ME / Blackberry)**, SenseByte, January 2009 – January 2010
+
+- stage: Computational modelling of cognition
+  items:
+    - text: How do we perceive the musical beat?
+      title: How do we perceive the musical beat?
+      body: |
+        * **Miguel M. A.**, Sigman M., and Fernandez Slezak D. (2020) From beat tracking to beat expectation: Cognitive-based beat tracking for capturing pulse clarity through time. *PLoS ONE, 15*(11). DOI: [10.1371/journal.pone.0242207](https://doi.org/10.1371/journal.pone.0242207)
+        * Pironio N, Fernandez Slezak D, and **Miguel M. A.** (2021) Pulse clarity metrics developed from a deep learning beat tracking model. *Proceedings of the 22nd Int. Society for Music Information Retrieval Conf.*, Online, 525-530. DOI: [10.5281/zenodo.5625691](https://doi.org/10.5281/zenodo.5625691)
+        * **Miguel, M. A.**, Fernandez Slezak, D. (2021) Modeling beat uncertainty as a 2D distribution of period and phase: a MIR task proposal. *Proceedings of the 22nd Int. Society for Music Information Retrieval Conf.*, Online, (p452-459). DOI: [10.5281/zenodo.5624638](https://doi.org/10.5281/zenodo.5624638)
+
+- stage: Experimental psychology
+  items:
+    - text: Does increase motor-stimuli association, lead the stimuli to co-opt our actions?
+      title: Pre-print
+      body: |
+        * **Miguel, M. A.**, Trainor, L., Cannon, J. (pre-print) Long- but not short-term audio-motor associations increase unintended audio-motor synchronization. DOI: [10.5281/zenodo.23050447](https://doi.org/10.5281/zenodo.23050447)
+    - text: In partner dance, is it better to learn non-verbal communication with a single partner or multiple?
+      title: Latest poster
+      body: |
+        * **Miguel, M. A.**, Cannon, J., Trainor, L. Does switching partners enhance non-verbal communication in partner dancing? 20th Annual Neuromusic Conference, Hamilton, Canada, November 2024. DOI: [10.17605/osf.io/a4rgu](https://doi.org/10.17605/osf.io/a4rgu)
+
+- stage: Neuroscience
+  items:
+    - text: Does greater expressivity in music lead to more similar brain processing between audience members?
+      title: In progress
+      body: |
+        We are evaluating whether greater expressivity in live music leads to increased brain processing, measured as inter-brain synchrony, from simultaneous EEG (hyper-scanning) of 20 live audience members.
+    - text: Does rhythmic training improve language skills through improved predictions?
+      title: Latest poster
+      body: |
+        * **Miguel, M. A.**, Farrés-Franch, M., Liu, Y., Smith, E., Hodder, M., Zatorre, R., Grahn, J. Prediction as the bridge between rhythm and language skills: evidence from fMRI during naturalistic listening of stories. Center for Research on Brain, Language and Music Scientific Day, Montreal, Canada, 2026. DOI: [10.17605/osf.io/zpexs](https://doi.org/10.17605/osf.io/zpexs)
+
+- stage: Future
+  future: true
+  items:
+    - text: Shared cognitive processes in human-human and human-AI communication
